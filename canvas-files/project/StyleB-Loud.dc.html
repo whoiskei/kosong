@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Style B, loud colour</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#15110F}a:hover{color:#000}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#FF5A36;color:#15110F;font-family:'Archivo',system-ui,sans-serif;padding:16px 20px 28px;display:flex;flex-direction:column;overflow:hidden">
+
+  <div style="display:flex;justify-content:space-between;align-items:center;height:44px">
+    <button aria-label="Back" style="width:44px;height:44px;border-radius:50%;border:0;background:#15110F;color:#FFFFFF;display:flex;align-items:center;justify-content:center">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+    </button>
+    <button style="height:44px;padding:0 18px;border-radius:22px;border:3px solid #15110F;background:transparent;font-size:15px;font-weight:800;font-stretch:115%;color:#15110F">SHARE LINK</button>
+  </div>
+
+  <span style="margin-top:22px;font-size:16px;font-weight:800;font-stretch:125%;letter-spacing:.02em">ZI CHAR · FRI 4 DEC</span>
+  <h1 style="margin:4px 0 0;font-size:140px;line-height:.82;font-weight:900;font-stretch:125%;letter-spacing:-.05em">3/4</h1>
+  <span style="margin-top:6px;font-size:32px;line-height:1;font-weight:900;font-stretch:125%;letter-spacing:-.02em">PAID BACK</span>
+  <span style="align-self:flex-start;margin-top:14px;background:#15110F;color:#FFFFFF;font-size:17px;font-weight:700;font-stretch:110%;padding:10px 16px;border-radius:24px">$24.35 still out</span>
+
+  <div style="margin-top:26px;display:flex;flex-direction:column;gap:14px">
+    <sc-for list="{{paid}}" as="p" hint-placeholder-count="3">
+      <div style="position:relative;height:64px;box-sizing:border-box;background:#FFFFFF;border:3px solid #15110F;border-radius:18px;box-shadow:5px 5px 0 #15110F;display:flex;align-items:center;gap:12px;padding:0 74px 0 12px">
+        <div style="width:38px;height:38px;border-radius:50%;border:3px solid #15110F;box-sizing:border-box;background:{{p.bg}};display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900">{{p.initial}}</div>
+        <span style="flex:1;font-size:20px;font-weight:800;font-stretch:110%">{{p.name}}</span>
+        <span style="font-size:17px;font-weight:700">{{p.amount}}</span>
+        <div style="position:absolute;right:-8px;top:-14px;width:66px;height:66px;border-radius:50%;background:#C8F560;border:3px solid #15110F;box-sizing:border-box;transform:rotate({{p.tilt}});display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1">
+          <span style="font-size:15px;font-weight:900;font-stretch:125%">PAID</span>
+          <span style="font-size:10px;font-weight:700">{{p.time}}</span>
+        </div>
+      </div>
+    </sc-for>
+
+    <div style="height:72px;box-sizing:border-box;background:#15110F;color:#FFFFFF;border:3px solid #15110F;border-radius:18px;display:flex;align-items:center;gap:12px;padding:0 10px 0 12px">
+      <div style="width:38px;height:38px;border-radius:50%;border:3px solid #FFFFFF;box-sizing:border-box;background:#7FB2FF;color:#15110F;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900">M</div>
+      <div style="flex:1;display:flex;flex-direction:column">
+        <span style="font-size:20px;font-weight:800;font-stretch:110%">Marcus</span>
+        <span style="font-size:14px;color:#D9D4D0">$24.35 · owed since Fri</span>
+      </div>
+      <button style="height:48px;padding:0 16px;border-radius:14px;border:0;background:#C8F560;color:#15110F;font-size:16px;font-weight:900;font-stretch:120%">POKE</button>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      paid: [
+        { name: 'Wei Jie', initial: 'W', amount: '$24.33', time: '8:42PM', bg: '#FFD23F', tilt: '12deg' },
+        { name: 'Aisyah', initial: 'A', amount: '$22.73', time: '8:57PM', bg: '#FF9ECF', tilt: '-8deg' },
+        { name: 'Priya', initial: 'P', amount: '$22.75', time: '9:30PM', bg: '#9BE7C4', tilt: '6deg' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

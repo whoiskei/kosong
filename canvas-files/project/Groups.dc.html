@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Weekly group</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1C1A17}a:hover{color:#B8361F}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#F3EEE3;color:#1C1A17;font-family:'Bricolage Grotesque',system-ui,sans-serif;padding:12px 20px 24px;display:flex;flex-direction:column;gap:16px;overflow:hidden">
+
+  <div style="display:flex;justify-content:space-between;align-items:center;height:44px">
+    <button aria-label="Back to groups" style="width:44px;height:44px;border:0;background:transparent;display:flex;align-items:center;padding:0;color:#1C1A17">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+    </button>
+    <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;color:#5E574C">EVERY THU · 8–10PM</span>
+    <button aria-label="Group settings" style="width:44px;height:44px;border:0;background:transparent;display:flex;align-items:center;justify-content:flex-end;padding:0;color:#1C1A17">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="12" r="1.5"></circle><circle cx="12" cy="12" r="1.5"></circle><circle cx="19" cy="12" r="1.5"></circle></svg>
+    </button>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:4px">
+    <h1 style="margin:0;font-size:32px;line-height:1.05;font-weight:800;letter-spacing:-.025em">Thursday badminton</h1>
+    <p style="margin:0;font-size:15px;color:#5E574C">2 courts · <span style="font-family:'JetBrains Mono',monospace;color:#1C1A17">$42.00</span> a week · split by who came</p>
+  </div>
+
+  <div style="background:#1C1A17;color:#F3EEE3;border-radius:14px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px">
+    <div style="display:flex;flex-direction:column;gap:2px">
+      <span style="font-size:13px;color:#CFC6B6">Next · Thu 10 Dec</span>
+      <span style="font-size:17px;font-weight:600">Links go out Thu 10:15pm</span>
+    </div>
+    <span style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;background:#F2C230;color:#1C1A17;padding:4px 8px;border-radius:4px">AUTO</span>
+  </div>
+
+  <div style="display:flex;flex-direction:column">
+    <div style="display:grid;grid-template-columns:118px repeat(4,minmax(0,1fr));height:28px;align-items:center;font-family:'JetBrains Mono',monospace;font-size:11px;color:#5E574C;border-bottom:2px solid #1C1A17">
+      <span></span><span style="text-align:center">12 NOV</span><span style="text-align:center">19 NOV</span><span style="text-align:center">26 NOV</span><span style="text-align:center">3 DEC</span>
+    </div>
+    <sc-for list="{{rows}}" as="r" hint-placeholder-count="8">
+      <div style="display:grid;grid-template-columns:118px repeat(4,minmax(0,1fr));height:36px;align-items:center;border-bottom:1px solid #D9D0BF">
+        <span style="font-size:15px;font-weight:600">{{r.name}}</span>
+        <sc-for list="{{r.cells}}" as="c" hint-placeholder-count="4">
+          <div style="display:flex;justify-content:center">
+            <sc-if value="{{c.paid}}" hint-placeholder-val="{{ true }}">
+              <div role="img" aria-label="paid" style="width:22px;height:22px;border-radius:5px;background:#1C1A17;display:flex;align-items:center;justify-content:center">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F3EEE3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+              </div>
+            </sc-if>
+            <sc-if value="{{c.owes}}" hint-placeholder-val="{{ false }}">
+              <span style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;color:#B8361F;border:2px dashed #B8361F;border-radius:5px;padding:1px 4px">$6</span>
+            </sc-if>
+            <sc-if value="{{c.skip}}" hint-placeholder-val="{{ false }}">
+              <span aria-label="did not play" style="font-family:'JetBrains Mono',monospace;font-size:14px;color:#A39A8A">–</span>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </sc-for>
+  </div>
+
+  <p style="margin:0;font-size:14px;color:#5E574C">Skipped a week? You don't pay for it. Split changes by who turned up.</p>
+
+  <div style="margin-top:auto;display:flex;flex-direction:column;gap:10px">
+    <button style="height:56px;border-radius:14px;border:0;background:#1C1A17;color:#F3EEE3;font-size:17px;font-weight:600">Nudge Haziq and Daniel</button>
+    <span style="text-align:center;font-family:'JetBrains Mono',monospace;font-size:12px;color:#5E574C">WEEKLY GROUPS · KOSONG PRO · [YOUR PRICE]/MO</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const data = [
+      ['You', 'PPPP'], ['Wei Jie', 'PPPP'], ['Haziq', 'PPUU'], ['Shu Ting', 'PPPS'],
+      ['Ravi', 'SPPP'], ['Mei Ling', 'PPPP'], ['Daniel', 'PSPU'], ['Nurul', 'PPSP']
+    ];
+    return {
+      rows: data.map(([name, s]) => ({
+        name,
+        cells: s.split('').map((k) => ({ paid: k === 'P', owes: k === 'U', skip: k === 'S' }))
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

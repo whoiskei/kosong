@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Style D, dark and quiet</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#F2F0EA}a:hover{color:#FF7A3D}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#0E0E0E;color:#F2F0EA;font-family:'Geist',system-ui,sans-serif;padding:12px 24px 30px;display:flex;flex-direction:column;overflow:hidden">
+
+  <div style="display:flex;justify-content:space-between;align-items:center;height:44px">
+    <button aria-label="Back" style="width:44px;height:44px;border:0;background:transparent;color:#F2F0EA;display:flex;align-items:center;padding:0">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+    </button>
+    <span style="font-size:14px;color:#9A978F">Zi char · Fri 4 Dec</span>
+    <button style="height:44px;border:0;background:transparent;color:#F2F0EA;font-size:14px;padding:0">Share</button>
+  </div>
+
+  <h1 style="margin:64px 0 0;font-family:'Instrument Serif',serif;font-weight:400;font-size:108px;line-height:.95;letter-spacing:-.03em">$24.35</h1>
+  <span style="font-family:'Instrument Serif',serif;font-style:italic;font-size:30px;line-height:1.1;color:#BDB9B0">still with Marcus.</span>
+  <span style="margin-top:16px;font-size:14px;color:#9A978F">3 of 4 paid you back · $117.50 total</span>
+
+  <div style="margin-top:30px;border-top:1px solid #2C2B29;display:flex;flex-direction:column">
+    <div style="height:64px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #2C2B29">
+      <span style="width:8px;height:8px;border-radius:50%;background:#FF7A3D;flex-shrink:0"></span>
+      <span style="flex:1;font-family:'Instrument Serif',serif;font-size:30px">Marcus</span>
+      <span style="font-size:15px;font-weight:500">$24.35</span>
+    </div>
+    <sc-for list="{{paid}}" as="p" hint-placeholder-count="3">
+      <div style="height:64px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #2C2B29">
+        <span style="width:8px;height:8px;flex-shrink:0"></span>
+        <div style="flex:1;display:flex;align-items:baseline;gap:10px">
+          <span style="font-family:'Instrument Serif',serif;font-size:30px;color:#8C8880">{{p.name}}</span>
+          <span style="font-size:12px;color:#8C8880">{{p.note}}</span>
+        </div>
+        <span style="font-size:15px;color:#8C8880;text-decoration:line-through">{{p.amount}}</span>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="margin-top:auto;display:flex;flex-direction:column;gap:6px">
+    <button style="height:56px;border-radius:28px;border:0;background:#F2F0EA;color:#0E0E0E;font-size:16px;font-weight:600">Remind Marcus</button>
+    <button style="height:44px;border:0;background:transparent;color:#BDB9B0;font-size:15px">Mark as paid</button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      paid: [
+        { name: 'Wei Jie', note: 'paid 8:42pm', amount: '$24.33' },
+        { name: 'Aisyah', note: 'paid 8:57pm', amount: '$22.73' },
+        { name: 'Priya', note: 'says paid', amount: '$22.75' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Split the receipt</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1C1A17}a:hover{color:#B8361F}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#F3EEE3;color:#1C1A17;font-family:'Bricolage Grotesque',system-ui,sans-serif;padding:12px 20px 24px;display:flex;flex-direction:column;gap:14px;overflow:hidden">
+
+  <div style="display:flex;justify-content:space-between;align-items:center;height:44px">
+    <a href="Main.dc.html" aria-label="Back" style="width:44px;height:44px;display:flex;align-items:center;color:#1C1A17">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+    </a>
+    <span style="font-size:17px;font-weight:800">Who ate what</span>
+    <span style="width:44px;text-align:right;font-family:'JetBrains Mono',monospace;font-size:12px;color:#5E574C">2/3</span>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:2px solid #1C1A17;border-radius:12px;padding:3px;gap:3px">
+    <button style="height:38px;border:0;border-radius:8px;background:transparent;font-size:15px;font-weight:600;color:#1C1A17">Evenly</button>
+    <button aria-pressed="true" style="height:38px;border:0;border-radius:8px;background:#1C1A17;color:#F3EEE3;font-size:15px;font-weight:600">By dish</button>
+  </div>
+
+  <div style="background:#FFFDF8;border-radius:4px 4px 0 0;padding:14px 14px 10px;display:flex;flex-direction:column;font-family:'JetBrains Mono',monospace;box-shadow:0 1px 0 #D9D0BF">
+    <div style="text-align:center;font-size:12px;letter-spacing:.12em;color:#5E574C;padding-bottom:8px">SCANNED 8:31PM · 6 ITEMS</div>
+    <sc-for list="{{dishes}}" as="d" hint-placeholder-count="6">
+      <button onClick="{{d.pick}}" style="height:40px;border:0;border-radius:4px;background:{{d.rowBg}};display:flex;align-items:center;gap:8px;padding:0 8px;font-family:'JetBrains Mono',monospace;font-size:14px;color:#1C1A17;text-align:left">
+        <span style="flex:1;font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:600">{{d.name}}</span>
+        <span style="font-size:12px;color:#5E574C">÷{{d.count}}</span>
+        <span style="width:58px;text-align:right">{{d.price}}</span>
+      </button>
+    </sc-for>
+    <div style="border-top:2px dashed #C9BFAD;margin:8px 0 6px"></div>
+    <div style="display:flex;justify-content:space-between;font-size:13px;padding:2px 8px;color:#5E574C"><span>Subtotal</span><span>$98.00</span></div>
+    <div style="display:flex;justify-content:space-between;font-size:13px;padding:2px 8px;color:#5E574C"><span>Service charge 10%</span><span>$9.80</span></div>
+    <div style="display:flex;justify-content:space-between;font-size:13px;padding:2px 8px;color:#5E574C"><span>GST 9% (on top of service)</span><span>$9.70</span></div>
+    <div style="display:flex;justify-content:space-between;font-size:16px;font-weight:600;padding:6px 8px 0"><span>TOTAL</span><span>$117.50</span></div>
+  </div>
+  <svg width="350" height="10" viewBox="0 0 350 10" preserveAspectRatio="none" aria-hidden="true" style="margin-top:-14px;display:block"><path d="M0 0 H350 V0 L343 10 L336 0 L329 10 L322 0 L315 10 L308 0 L301 10 L294 0 L287 10 L280 0 L273 10 L266 0 L259 10 L252 0 L245 10 L238 0 L231 10 L224 0 L217 10 L210 0 L203 10 L196 0 L189 10 L182 0 L175 10 L168 0 L161 10 L154 0 L147 10 L140 0 L133 10 L126 0 L119 10 L112 0 L105 10 L98 0 L91 10 L84 0 L77 10 L70 0 L63 10 L56 0 L49 10 L42 0 L35 10 L28 0 L21 10 L14 0 L7 10 L0 0 Z" fill="#FFFDF8"></path></svg>
+
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <span style="font-size:16px">Who had the <strong style="background:#F2C230;padding:0 4px">{{selName}}</strong>?</span>
+    <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px">
+      <sc-for list="{{people}}" as="p" hint-placeholder-count="5">
+        <button onClick="{{p.toggle}}" aria-pressed="{{p.on}}" style="height:52px;border-radius:10px;border:2px solid #1C1A17;background:{{p.bg}};color:{{p.fg}};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0">
+          <span style="font-size:14px;font-weight:800">{{p.label}}</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px">{{p.total}}</span>
+        </button>
+      </sc-for>
+    </div>
+  </div>
+
+  <a href="FriendLink.dc.html" style="margin-top:auto;height:56px;border-radius:14px;background:#1C1A17;color:#F3EEE3;font-size:17px;font-weight:600;display:flex;align-items:center;justify-content:center;text-decoration:none">Send everyone their link</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      sel: 'ribs',
+      share: {
+        prawns: ['me', 'wj', 'ai', 'pr', 'mc'],
+        kangkong: ['me', 'wj', 'ai', 'pr', 'mc'],
+        horfun: ['me', 'wj', 'mc'],
+        ribs: ['wj', 'ai', 'pr', 'mc'],
+        tofu: ['me', 'ai', 'pr'],
+        rice: ['me', 'wj', 'ai', 'pr', 'mc']
+      }
+    };
+  }
+  renderVals() {
+    const D = [
+      { id: 'prawns', name: 'Cereal prawns', c: 2800 },
+      { id: 'kangkong', name: 'Sambal kangkong', c: 1200 },
+      { id: 'horfun', name: 'Hor fun', c: 1800 },
+      { id: 'ribs', name: 'Coffee pork ribs', c: 2200 },
+      { id: 'tofu', name: 'Egg tofu', c: 1400 },
+      { id: 'rice', name: 'Rice x5', c: 400 }
+    ];
+    const P = [
+      { id: 'me', label: 'You' }, { id: 'wj', label: 'WJ' }, { id: 'ai', label: 'AI' },
+      { id: 'pr', label: 'PR' }, { id: 'mc', label: 'MC' }
+    ];
+    const { sel, share } = this.state;
+    const sub = {};
+    P.forEach((p) => { sub[p.id] = 0; });
+    D.forEach((d) => {
+      const who = share[d.id];
+      if (who.length) who.forEach((w) => { sub[w] += d.c / who.length; });
+    });
+    const totals = {};
+    let sum = 0;
+    P.forEach((p) => { totals[p.id] = Math.round(sub[p.id] * 1.1 * 1.09); sum += totals[p.id]; });
+    totals.me += 11750 - sum;
+    const fmt = (c) => '$' + (c / 100).toFixed(2);
+    const selDish = D.find((d) => d.id === sel);
+    return {
+      selName: selDish.name.toLowerCase(),
+      dishes: D.map((d) => ({
+        name: d.name,
+        price: fmt(d.c),
+        count: share[d.id].length,
+        rowBg: d.id === sel ? '#F2C230' : 'transparent',
+        pick: () => this.setState({ sel: d.id })
+      })),
+      people: P.map((p) => {
+        const on = share[sel].includes(p.id);
+        return {
+          label: p.label,
+          total: fmt(totals[p.id]),
+          on: on ? 'true' : 'false',
+          bg: on ? '#1C1A17' : 'transparent',
+          fg: on ? '#F3EEE3' : '#1C1A17',
+          toggle: () => {
+            const cur = this.state.share[sel];
+            const next = cur.includes(p.id) ? cur.filter((x) => x !== p.id) : cur.concat(p.id);
+            this.setState({ share: { ...this.state.share, [sel]: next } });
+          }
+        };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kosong: PayNow QR test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --brown:#4B2E1E; --kaya:#F3B565; --muted:#EAD8CA; --primary:#7A4A2E; --soft:#F6EEE7; --line:#EEE7E1; --grey:#5F6472; --green:#13803D; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:'Onest',system-ui,sans-serif; color:#000; background:var(--brown); }
+  .hero { color:#fff; padding:32px 40px 72px; }
+  .hero h1 { margin:0; font-size:34px; font-weight:800; letter-spacing:-.02em; }
+  .hero p { margin:8px 0 0; color:var(--muted); font-size:16px; max-width:640px; line-height:1.45; }
+  .sheet { background:#fff; border-radius:26px 26px 0 0; margin-top:-40px; padding:32px 40px 60px; min-height:70vh; }
+  .wrap { display:flex; flex-wrap:wrap; gap:40px; max-width:1100px; }
+  .form { flex:1 1 340px; min-width:0; display:flex; flex-direction:column; gap:16px; }
+  .qrcol { flex:0 1 420px; display:flex; flex-direction:column; align-items:center; gap:12px; }
+  label { display:flex; flex-direction:column; gap:6px; font-size:14px; color:var(--grey); }
+  input[type=text], input[type=number], input[type=date], select {
+    font:inherit; font-size:17px; color:#000; padding:12px 14px; border:1.5px solid #D9D0C8; border-radius:14px; background:#fff; }
+  input:focus, select:focus { outline:2px solid var(--primary); outline-offset:1px; }
+  .row { display:flex; gap:12px; }
+  .row > * { flex:1; }
+  .check { flex-direction:row; align-items:center; gap:10px; font-size:16px; color:#000; }
+  .check input { width:20px; height:20px; accent-color:var(--brown); }
+  .hint { font-size:13px; color:var(--grey); margin:-8px 0 0; }
+  .qrbox { width:100%; max-width:380px; border:1.5px solid var(--line); border-radius:24px; padding:16px; }
+  .qrbox svg { display:block; width:100%; height:auto; }
+  .amount { font-size:44px; font-weight:800; letter-spacing:-.03em; }
+  .sub { font-size:14px; color:var(--grey); text-align:center; }
+  .error { color:#8A4A00; background:#FFF4E0; border-radius:12px; padding:12px 14px; font-size:15px; }
+  h2 { font-size:20px; font-weight:700; margin:40px 0 8px; }
+  .steps { margin:0; padding-left:20px; line-height:1.6; font-size:15px; max-width:760px; }
+  table { border-collapse:collapse; font-size:15px; }
+  th, td { text-align:left; padding:8px 14px 8px 0; border-bottom:1px solid var(--line); }
+  th { font-weight:600; color:var(--grey); font-size:14px; }
+  td select { font-size:15px; padding:6px 8px; border-radius:10px; }
+  .scroll { overflow-x:auto; }
+  .btn { font:inherit; font-size:15px; font-weight:700; border:0; border-radius:22px; height:44px; padding:0 18px; cursor:pointer; background:var(--brown); color:#fff; }
+  .btn.ghost { background:#fff; color:#000; border:1.5px solid #D9D0C8; }
+  details { margin-top:8px; max-width:760px; }
+  summary { cursor:pointer; font-size:15px; font-weight:600; color:var(--primary); }
+  .payload { font-family:ui-monospace,Menlo,monospace; font-size:13px; word-break:break-all; background:var(--soft); border-radius:12px; padding:12px; margin:10px 0; }
+  .fields td { font-size:14px; padding:4px 12px 4px 0; }
+  .ok { color:var(--green); font-weight:600; }
+</style>
+</head>
+<body>
+  <div class="hero">
+    <h1>PayNow QR test</h1>
+    <p>Makes a PayNow QR with a fixed amount, so you can check what each bank app does with it. Everything stays in this browser: nothing is sent anywhere.</p>
+  </div>
+
+  <div class="sheet">
+    <div class="wrap">
+      <div class="form">
+        <div class="row">
+          <label style="flex:0 0 130px">Pay to
+            <select id="proxyType">
+              <option value="mobile">Mobile</option>
+              <option value="uen">UEN</option>
+            </select>
+          </label>
+          <label>Your PayNow number
+            <input id="proxy" type="text" inputmode="tel" placeholder="8123 4567" autocomplete="off">
+          </label>
+        </div>
+        <label>Amount (S$)
+          <input id="amount" type="number" step="0.01" min="0.01" value="0.13">
+        </label>
+        <p class="hint">Small and odd on purpose, like a unique-cents share.</p>
+        <label>Reference (up to 25 characters)
+          <input id="reference" type="text" maxlength="25" value="Kosong test 1">
+        </label>
+        <label class="check"><input id="locked" type="checkbox" checked> Lock the amount (payer can't change it)</label>
+        <div class="row" style="align-items:center">
+          <label class="check" style="flex:0 0 auto"><input id="useExpiry" type="checkbox"> Add an expiry date</label>
+          <input id="expiry" type="date" aria-label="Expiry date" disabled>
+        </div>
+        <p class="hint">Try with and without expiry if a bank refuses the code.</p>
+        <div id="error" class="error" hidden></div>
+      </div>
+
+      <div class="qrcol">
+        <div class="qrbox" id="qr" role="img" aria-label="PayNow QR code"></div>
+        <div class="amount" id="showAmount">$0.13</div>
+        <div class="sub" id="showMeta"></div>
+      </div>
+    </div>
+
+    <h2>How to test</h2>
+    <ol class="steps">
+      <li>Type your PayNow mobile number. Leave the amount locked.</li>
+      <li>Open each bank app on your phone, choose Scan &amp; Pay, and scan this screen.</li>
+      <li>On the confirm screen, check the four things in the table below, then <strong>cancel</strong>. No need to pay for these.</li>
+      <li>For the reference check, you need a real payment: pay $0.13 to your own number from a different bank (or ask a friend). Then see if the reference appears in the incoming alert or email.</li>
+      <li>If a bank says the code is invalid, tick "Add an expiry date" and scan again. Note which version worked.</li>
+    </ol>
+
+    <h2>Results</h2>
+    <div class="scroll">
+      <table id="results"></table>
+    </div>
+    <div class="row" style="margin-top:14px;max-width:420px">
+      <button class="btn" id="copy" type="button">Copy results</button>
+      <button class="btn ghost" id="clear" type="button">Clear</button>
+    </div>
+    <p class="hint" id="copied" style="margin-top:8px" hidden>Copied.</p>
+
+    <details>
+      <summary>What's inside the code</summary>
+      <div class="payload" id="payload"></div>
+      <table class="fields" id="fields"></table>
+    </details>
+  </div>
+
+<script src="node_modules/qrcode-generator/qrcode.js"></script>
+<script src="paynow.js"></script>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const inputs = ['proxyType', 'proxy', 'amount', 'reference', 'locked', 'useExpiry', 'expiry'];
+
+  // Default expiry: 7 days from today.
+  const d = new Date(); d.setDate(d.getDate() + 7);
+  $('expiry').value = d.toISOString().slice(0, 10);
+
+  const names = {
+    '00': 'Format', '01': 'Static or dynamic', '26': 'PayNow details', '52': 'Category', '53': 'Currency',
+    '54': 'Amount', '58': 'Country', '59': 'Name', '60': 'City', '62': 'Extra data', '63': 'Checksum'
+  };
+  const subNames = {
+    '26': { '00': 'Scheme', '01': 'Proxy type', '02': 'Proxy', '03': 'Amount editable', '04': 'Expiry' },
+    '62': { '01': 'Reference' }
+  };
+
+  function render() {
+    $('expiry').disabled = !$('useExpiry').checked;
+    const proxy = $('proxy').value.trim();
+    const err = $('error');
+    if (!proxy) {
+      err.hidden = false; err.textContent = 'Type your PayNow number to make the code.';
+      $('qr').innerHTML = ''; $('payload').textContent = ''; $('fields').innerHTML = '';
+      return;
+    }
+    let payload;
+    try {
+      payload = PayNow.buildPayload({
+        proxyType: $('proxyType').value,
+        proxy,
+        amount: $('amount').value,
+        editable: !$('locked').checked,
+        reference: $('reference').value,
+        expiry: $('useExpiry').checked ? $('expiry').value : null
+      });
+    } catch (e) {
+      err.hidden = false; err.textContent = e.message;
+      $('qr').innerHTML = '';
+      return;
+    }
+    err.hidden = true;
+
+    const qr = qrcode(0, 'M');
+    qr.addData(payload);
+    qr.make();
+    $('qr').innerHTML = qr.createSvgTag({ cellSize: 6, margin: 24, scalable: true });
+
+    const fields = PayNow.parse(payload);
+    const get = (id) => fields.find((f) => f.id === id);
+    $('showAmount').textContent = '$' + get('54').value;
+    $('showMeta').textContent = ($('locked').checked ? 'Amount locked' : 'Amount can be changed') +
+      (get('62') ? ', reference "' + get('62').children[0].value + '"' : ', no reference') +
+      ($('useExpiry').checked ? ', expires ' + $('expiry').value : '');
+
+    $('payload').textContent = payload;
+    const rows = [];
+    fields.forEach((f) => {
+      if (f.children) {
+        f.children.forEach((c) => rows.push([f.id + '.' + c.id, (subNames[f.id] || {})[c.id] || '', c.value]));
+      } else {
+        rows.push([f.id, names[f.id] || '', f.value]);
+      }
+    });
+    $('fields').innerHTML = rows.map((r) =>
+      '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + escapeHtml(r[2]) + '</td></tr>').join('') +
+      '<tr><td></td><td>Checksum valid</td><td class="ok">' + (PayNow.crcIsValid(payload) ? 'Yes' : 'No') + '</td></tr>';
+  }
+
+  function escapeHtml(s) {
+    return s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  }
+
+  inputs.forEach((id) => { $(id).addEventListener('input', render); $(id).addEventListener('change', render); });
+  render();
+
+  // Results grid, saved in this browser only.
+  const banks = ['DBS/POSB', 'OCBC', 'UOB', 'Other'];
+  const checks = ['Scans OK', 'Amount filled in', 'Amount locked', 'Shows your name', 'Reference in your alert'];
+  const KEY = 'kosong-paynow-results';
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { saved = {}; }
+
+  function drawResults() {
+    let html = '<tr><th>Bank</th>' + checks.map((c) => '<th>' + c + '</th>').join('') + '</tr>';
+    banks.forEach((b, bi) => {
+      html += '<tr><td>' + b + '</td>' + checks.map((c, ci) => {
+        const k = bi + '-' + ci, v = saved[k] || '';
+        return '<td><select data-k="' + k + '" aria-label="' + b + ': ' + c + '">' +
+          ['', 'Yes', 'No'].map((o) => '<option value="' + o + '"' + (o === v ? ' selected' : '') + '>' +
+            (o || 'Not tested') + '</option>').join('') + '</select></td>';
+      }).join('') + '</tr>';
+    });
+    $('results').innerHTML = html;
+  }
+  $('results').addEventListener('change', (e) => {
+    const k = e.target.getAttribute('data-k');
+    if (!k) return;
+    saved[k] = e.target.value;
+    localStorage.setItem(KEY, JSON.stringify(saved));
+  });
+  $('clear').addEventListener('click', () => { saved = {}; localStorage.removeItem(KEY); drawResults(); });
+  $('copy').addEventListener('click', () => {
+    const lines = ['PayNow QR test results' + ($('useExpiry').checked ? ' (with expiry date)' : '')];
+    banks.forEach((b, bi) => {
+      const parts = checks.map((c, ci) => c + ': ' + (saved[bi + '-' + ci] || 'not tested'));
+      lines.push(b + '. ' + parts.join('; '));
+    });
+    navigator.clipboard.writeText(lines.join('\n')).then(() => {
+      $('copied').hidden = false;
+      setTimeout(() => { $('copied').hidden = true; }, 3000);
+    });
+  });
+  drawResults();
+})();
+</script>
+</body>
+</html>

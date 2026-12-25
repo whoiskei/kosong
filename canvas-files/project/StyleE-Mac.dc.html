@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Style E, Mac</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1264a3}a:hover{color:#0b4a7a}
+button{font-family:inherit;cursor:pointer}
+.wall{background:#d2d2d2 }
+</style>
+</helmet>
+<div class="wall" style="position:relative;width:1440px;height:900px;color:#111111;font-family:'DM Sans',system-ui,sans-serif;overflow:hidden">
+
+  <div style="position:absolute;left:0;top:0;right:0;height:30px;background:rgba(246,246,246,.74);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-size:13px">
+    <div style="display:flex;gap:20px;align-items:center">
+      <strong>Kosong</strong><span>File</span><span>Edit</span><span>View</span><span>Window</span><span>Help</span>
+    </div>
+    <span>Tue 8 Dec  9:30 PM</span>
+  </div>
+
+  <div style="position:absolute;left:120px;top:84px;width:960px;height:640px;background:#FFFFFF;border-radius:12px;overflow:hidden;display:flex;box-shadow:0 44px 100px rgba(17,24,39,.26),0 4px 12px rgba(17,24,39,.12)">
+
+    <div style="width:240px;flex-shrink:0;background:#f6f6f6;border-right:1px solid #ececec;padding:18px 12px;box-sizing:border-box;display:flex;flex-direction:column;gap:4px">
+      <div style="display:flex;gap:8px;padding:0 6px 22px">
+        <span style="width:12px;height:12px;border-radius:50%;background:#ff5f57"></span>
+        <span style="width:12px;height:12px;border-radius:50%;background:#febc2e"></span>
+        <span style="width:12px;height:12px;border-radius:50%;background:#28c840"></span>
+      </div>
+      <span style="font-size:11px;font-weight:500;letter-spacing:.055em;color:#63636f;padding:0 8px 4px">TABS</span>
+      <sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+        <div style="height:34px;border-radius:7px;background:{{t.bg}};display:flex;align-items:center;justify-content:space-between;padding:0 8px;font-size:14px">
+          <span style="font-weight:{{t.weight}}">{{t.name}}</span>
+          <span style="font-family:'DM Mono',monospace;font-size:12px;color:{{t.color}}">{{t.count}}</span>
+        </div>
+      </sc-for>
+      <span style="font-size:11px;font-weight:500;letter-spacing:.055em;color:#63636f;padding:18px 8px 4px">EVERY WEEK</span>
+      <div style="height:34px;border-radius:7px;display:flex;align-items:center;justify-content:space-between;padding:0 8px;font-size:14px">
+        <span>Thursday badminton</span><span style="font-family:'DM Mono',monospace;font-size:12px;color:#9a6700">6/7</span>
+      </div>
+      <div style="height:34px;border-radius:7px;display:flex;align-items:center;justify-content:space-between;padding:0 8px;font-size:14px">
+        <span>House bills</span><span style="font-family:'DM Mono',monospace;font-size:12px;color:#1a7f37">4/4</span>
+      </div>
+    </div>
+
+    <div style="flex:1;display:flex;flex-direction:column;min-width:0">
+      <div style="height:52px;border-bottom:1px solid #ececec;display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:0 20px">
+        <button style="height:32px;padding:0 14px;border-radius:7px;border:1px solid #d6d6d6;background:#FFFFFF;color:#111111;font-size:13px;font-weight:700">Mark paid</button>
+        <button style="height:32px;padding:0 14px;border-radius:7px;border:0;background:#1a7f37;color:#FFFFFF;font-size:13px;font-weight:700">Nudge Marcus</button>
+      </div>
+
+      <div style="padding:28px 36px;display:flex;flex-direction:column">
+        <h1 style="margin:0;font-size:34px;line-height:1.15;font-weight:700;letter-spacing:-.015em">Zi char, Friday</h1>
+        <span style="margin-top:4px;font-size:15px;color:#63636f">Fri 4 Dec · you paid <span style="font-family:'DM Mono',monospace;color:#111111">$117.50</span> · 5 people · split by dish</span>
+
+        <div style="margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px">
+          <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;font-weight:500;letter-spacing:.055em;color:#63636f">PAID BACK</span><span style="font-family:'DM Mono',monospace;font-size:46px;line-height:1.1;letter-spacing:-.03em">3/4</span></div>
+          <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;font-weight:500;letter-spacing:.055em;color:#63636f">STILL OUT</span><span style="font-family:'DM Mono',monospace;font-size:46px;line-height:1.1;letter-spacing:-.03em">$24.35</span></div>
+          <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;font-weight:500;letter-spacing:.055em;color:#63636f">BACK WITH YOU</span><span style="font-family:'DM Mono',monospace;font-size:46px;line-height:1.1;letter-spacing:-.03em">$69.81</span></div>
+        </div>
+
+        <div style="margin-top:28px;display:grid;grid-template-columns:1.2fr .8fr 1.6fr .8fr;height:32px;align-items:center;border-bottom:1px solid #ececec;font-size:11px;font-weight:500;letter-spacing:.055em;color:#63636f">
+          <span>NAME</span><span>AMOUNT</span><span>HOW WE KNOW</span><span style="text-align:right">STATUS</span>
+        </div>
+        <sc-for list="{{rows}}" as="r" hint-placeholder-count="4">
+          <div style="display:grid;grid-template-columns:1.2fr .8fr 1.6fr .8fr;height:50px;align-items:center;border-bottom:1px solid #ececec;font-size:15px">
+            <strong>{{r.name}}</strong>
+            <span style="font-family:'DM Mono',monospace;font-size:14px">{{r.amount}}</span>
+            <span style="color:#63636f">{{r.how}}</span>
+            <span style="text-align:right;font-size:13px;font-weight:700;color:{{r.color}}">{{r.status}}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <div style="position:absolute;left:1104px;top:46px;width:316px;box-sizing:border-box;background:rgba(255,255,255,.96);border:1px solid rgba(17,17,17,.07);border-radius:16px;padding:14px 16px;display:flex;gap:12px;box-shadow:0 22px 50px rgba(17,24,39,.22),0 2px 6px rgba(17,24,39,.10)">
+    <div style="width:34px;height:34px;border-radius:9px;background:#111111;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+      <div style="width:13px;height:13px;border-radius:50%;border:2.5px solid #FFFFFF"></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:2px;min-width:0">
+      <div style="display:flex;justify-content:space-between;font-size:13px"><strong>Kosong</strong><span style="color:#63636f">now</span></div>
+      <span style="font-size:14px">Priya paid <strong>$22.75</strong> for Zi char, Friday</span>
+      <span style="font-size:13px;color:#63636f">Matched from your bank alert</span>
+    </div>
+  </div>
+
+  <h2 style="position:absolute;left:1112px;top:600px;width:300px;margin:0;font-size:46px;line-height:1.05;font-weight:700;letter-spacing:-.03em">Your tab ticks itself</h2>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const tabs = [
+      { name: 'Zi char, Friday', count: '3/4', sel: true, color: '#9a6700' },
+      { name: 'Grab to airport', count: '2/2', color: '#1a7f37' },
+      { name: 'Sentosa staycay', count: '5/5', color: '#1a7f37' }
+    ];
+    return {
+      tabs: tabs.map((t) => ({ ...t, bg: t.sel ? 'rgba(17,17,17,.07)' : 'transparent', weight: t.sel ? 700 : 400 })),
+      rows: [
+        { name: 'Marcus', amount: '$24.35', how: 'Reminded Sat 9:00 AM', status: 'Waiting', color: '#9a6700' },
+        { name: 'Wei Jie', amount: '$24.33', how: 'Bank alert · Fri 8:42 PM', status: 'Paid', color: '#1a7f37' },
+        { name: 'Aisyah', amount: '$22.73', how: 'Bank alert · Fri 8:57 PM', status: 'Paid', color: '#1a7f37' },
+        { name: 'Priya', amount: '$22.75', how: 'Bank alert · Tue 9:30 PM', status: 'Paid', color: '#1a7f37' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

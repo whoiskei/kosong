@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Friend payment link</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1C1A17}a:hover{color:#B8361F}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#F3EEE3;color:#1C1A17;font-family:'Bricolage Grotesque',system-ui,sans-serif;padding:16px 20px 20px;display:flex;flex-direction:column;gap:16px;overflow:hidden">
+
+  <div style="display:flex;justify-content:space-between;align-items:center;height:24px">
+    <span style="font-size:18px;font-weight:800;letter-spacing:-.02em">kosong<span style="color:#B8361F">.</span></span>
+    <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;color:#5E574C">TAB 0412 · ZI CHAR</span>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:2px">
+    <span style="font-size:17px;color:#5E574C">Hey Marcus,</span>
+    <h1 style="margin:0;font-size:34px;line-height:1.05;font-weight:800;letter-spacing:-.025em">you owe Jun</h1>
+    <span style="font-family:'JetBrains Mono',monospace;font-size:60px;line-height:1.05;font-weight:600;letter-spacing:-.04em">$24.79</span>
+  </div>
+
+  <p style="margin:0;font-size:15px;line-height:1.35;color:#3E3830">Scan or tap below. Pay the <strong style="background:#F2C230;padding:0 3px;color:#1C1A17">exact amount</strong> and Jun's tab ticks you off by itself.</p>
+
+  <div style="background:#FFFFFF;border-radius:14px;padding:16px;display:flex;align-items:center;gap:16px;border:1px solid #D9D0BF">
+    <div role="img" aria-label="PayNow QR code for $24.79" style="display:grid;grid-template-columns:repeat(21,7px);grid-auto-rows:7px;flex-shrink:0">
+      <sc-for list="{{cells}}" as="c" hint-placeholder-count="441">
+        <div style="background:{{c.bg}}"></div>
+      </sc-for>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <span style="font-size:15px;font-weight:600">PayNow QR</span>
+      <span style="font-size:13px;line-height:1.35;color:#5E574C">Amount and reference already filled in. Screenshot it, then open your bank app.</span>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <button style="height:56px;border-radius:14px;border:0;background:#1C1A17;color:#F3EEE3;font-size:17px;font-weight:600">I've paid</button>
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+      <button style="height:48px;border-radius:12px;border:2px solid #1C1A17;background:transparent;font-size:15px;font-weight:600;color:#1C1A17">Save QR</button>
+      <button style="height:48px;border-radius:12px;border:2px solid #1C1A17;background:transparent;font-size:15px;font-weight:600;color:#1C1A17">Copy PayNow no.</button>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;font-family:'JetBrains Mono',monospace;font-size:13px;color:#3E3830;border-top:2px dashed #C9BFAD;padding-top:10px;gap:4px">
+    <div style="display:flex;justify-content:space-between"><span>Your share of 5 dishes</span><span>$20.68</span></div>
+    <div style="display:flex;justify-content:space-between"><span>+ service 10% + GST 9%</span><span>$4.11</span></div>
+  </div>
+
+  <p style="margin:auto 0 0;font-size:13px;color:#5E574C;text-align:center">No app needed. Splitting your own bill? <a href="Scan.dc.html" style="color:#1C1A17;font-weight:600">Kosong is free</a></p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const N = 21;
+    const finder = (r, c) => {
+      const spots = [[0, 0], [0, 14], [14, 0]];
+      for (const [fr, fc] of spots) {
+        const y = r - fr, x = c - fc;
+        if (y >= -1 && y <= 7 && x >= -1 && x <= 7) {
+          if (y < 0 || x < 0 || y > 6 || x > 6) return 0;
+          if (y === 0 || y === 6 || x === 0 || x === 6) return 1;
+          if (y >= 2 && y <= 4 && x >= 2 && x <= 4) return 1;
+          return 0;
+        }
+      }
+      return -1;
+    };
+    const cells = [];
+    for (let r = 0; r < N; r++) {
+      for (let c = 0; c < N; c++) {
+        const f = finder(r, c);
+        const on = f === -1 ? ((r * 7919 + c * 104729 + r * c * 31) % 7) < 3 : f === 1;
+        cells.push({ bg: on ? '#1C1A17' : '#FFFFFF' });
+      }
+    }
+    return { cells };
+  }
+}
+</script>
+</body>
+</html>
